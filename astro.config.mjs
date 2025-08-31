@@ -15,25 +15,28 @@ export default defineConfig({
         alt: "Charity Logo",
         replacesTitle: true,
       },
-      favicon: "/favicon.png",
+      customCss: [
+        "@fontsource/atkinson-hyperlegible",
+        "@fontsource-variable/fira-code",
+        "./src/styles/global.css",
+      ],
+      favicon: "/favicon.ico",
       social: [
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/placecharity",
+          href: "https://github.com/PlaceCharity",
+        },
+        {
+          icon: "discord",
+          label: "Discord",
+          href: "https://discord.gg/anBdazHcrH",
         },
       ],
       sidebar: [
         {
-          label: "Guides",
-          items: [
-            // Each item here is one entry in the navigation menu.
-            { label: "Example Guide", slug: "guides/example" },
-          ],
-        },
-        {
-          label: "Reference",
-          autogenerate: { directory: "reference" },
+          label: "Using Charity Framework",
+          items: [{ label: "Installation", slug: "using/installation" }],
         },
       ],
     }),

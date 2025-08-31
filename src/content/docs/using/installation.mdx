@@ -1,0 +1,217 @@
+---
+title: Charity Framework Installation
+description: A plugin loader for wplace.live.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { Icon } from "@astrojs/starlight/components";
+import { LinkButton } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Charity Framework is a plugin loader for pixel canvas games bundled with vite. For now, this only includes [wplace.live](https://wplace.live/), but that may change in the future.
+
+If someone redirected you here, you're probably looking to install plugins (a.k.a. mods) for a pixel canvas game!
+
+### Install a Userscript Manager
+
+To install Charity Framework, you need to install a userscript manager. We officially recommend [Violentmonkey](https://violentmonkey.github.io/get-it/) for the best compatibility, but there are many options and alternatives.
+
+Below is a list of userscript managers in order of our recommendation, but we'll recommend one based on your browser anyways, so don't think too hard about it.
+| Userscript Manager | Browsers | Open-Source | Manifest | Privacy Respecting |
+| :----------------- | :------: | :---------: | :------: | :----------------: |
+| [Violentmonkey](https://violentmonkey.github.io/get-it/) | <Icon class="inline-block align-middle m-0" name="chrome" label="Chrome" /> <Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> <Icon class="inline-block align-middle m-0" name="edge" label="Edge" /> | ✅ | v2 | ✅ |
+| [ScriptCat](https://scriptcat.org/) | <Icon class="inline-block align-middle m-0" name="chrome" label="Chrome" /> <Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> <Icon class="inline-block align-middle m-0" name="edge" label="Edge" /> | ✅ | v3 | ✅ |
+| [FireMonkey](https://addons.mozilla.org/addon/firemonkey/) | <Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> | ✅ | v2 | ✅ |
+| [Greasemonkey](https://addons.mozilla.org/addon/greasemonkey/) | <Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> | ✅ | v2 | ✅ |
+| [Tampermonkey](https://www.tampermonkey.net/) | <Icon class="inline-block align-middle m-0" name="chrome" label="Chrome" /> <Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> <Icon class="inline-block align-middle m-0" name="edge" label="Edge" /> <Icon class="inline-block align-middle m-0" name="safari" label="Safari" /> | ❌ | v3 | ❌ |
+
+For us to best help you install Charity Framework, we need to know what browser you're using. Select the browser you're using below, and follow those instructions specifically.
+
+<Aside type="note">
+	If you're on Chromium, Vivaldi, Cent, etc..., you should select
+	<Icon class="inline-block align-middle m-0" name="chrome" label="Chrome" /> Chrome.
+
+	If you're on Waterfox, Librewolf, Floorp, Zen, etc..., you should select
+	<Icon class="inline-block align-middle m-0" name="firefox" label="Firefox" /> Firefox.
+
+	If you're on Safari, we recommend switching to [Orion](https://kagi.com/orion/) for proper Web Extensions support.  
+	Alternatively, you can use [Tampermonkey](https://apps.apple.com/app/id6738342400/) for Safari, but Tampermonkey is paid for Safari.
+</Aside>
+
+<Tabs syncKey="browser">
+	<TabItem label="Chrome" icon="chrome">
+		<Aside type="caution">
+			Most Chromium browsers (with some exceptions) have dropped support for Manifest v2
+			extensions due to Google being a little bitch that wants to stop people from blocking ads.
+			
+			Therefore, while our official recommendation is [Violentmonkey](https://violentmonkey.github.io/get-it/),
+			this guide is going to walk you through installing [ScriptCat](https://scriptcat.org/en/) for chromium browsers,
+			because [Violentmonkey](https://violentmonkey.github.io/get-it/) is a Manifest v2 extension.
+			
+			Alternatively, you can switch to a [Firefox](https://www.firefox.com/) based browser, which we recommend doing anyways.
+
+			<details>
+				<summary>Want to install Violentmonkey on a Chromium browser anyways?</summary>
+				1. Go to `chrome://flags/#allow-legacy-mv2-extensions` and set it to **Enabled**.
+				2. Go to `chrome://flags/#temporary-unexpire-flags-m137` and set it to **Enabled**.
+				3. Go to `chrome://flags/#extension-manifest-v2-deprecation-warning` and set it to **Disabled**.
+				4. Go to `chrome://flags/#extension-manifest-v2-deprecation-disabled` and set it to **Disabled**.
+				5. Go to `chrome://flags/#extension-manifest-v2-deprecation-unsupported` and set it to **Disabled**.
+				6. Click "Relaunch".
+				7. You can now install [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag/)
+				from the Chrome Web Store like normal.
+				
+				<div class="text-xs ml-5 mt-3">
+					This fix isn't going to last forever. This will work in Chrome 139, but will no longer work in Chrome 140.
+					It may still be possible to use Violentmonkey in Chrome 140 by launching chrome with
+					<span class="whitespace-nowrap">`--disable-features=ExtensionManifestV2Unsupported,ExtensionManifestV2Disabled`</span>, but it's unknown how long that will last.
+				
+					For the long term future, you have a few options:
+					<ul class="mt-0">
+						<li>Switch to using an alternative like [ScriptCat](https://chromewebstore.google.com/detail/ndcooeababalnlpkfedmmbbbgkljhpjf/) or [Tampermonkey](https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo/).</li>
+						<li>Switch to using a Chromium based browser that retains support for Manifest v2 extensions like [Brave](https://brave.com/).</li>
+						<li>Switch to a Firefox based browser like [Firefox](https://www.firefox.com/), [Floorp](https://floorp.app/download/), or [Zen](https://zen-browser.app/download/).</li>
+					</ul>
+				</div>
+			</details>
+		</Aside>
+		
+		<Steps>
+			1. Install [ScriptCat](https://chromewebstore.google.com/detail/ndcooeababalnlpkfedmmbbbgkljhpjf/) from the Chrome Web Store.
+			![Add To Chrome](./installation/manager/chrome/webstore.png)
+			2. Go to `chrome://extensions/` and enable Developer Mode.
+			![Developer Mode](./installation/manager/chrome/devmode.png)
+			3. Find ScriptCat and click `Details`.
+			![Details](./installation/manager/chrome/details.png)
+			4. In ScriptCat's extension details, find `Allow User Scripts` and **enable** it.
+			![Allow User Scripts](./installation/manager/chrome/allowuserscripts.png)
+			5. Restart your web browser before continuing on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+	<TabItem label="Firefox" icon="firefox">
+		<Steps>
+			1. Install [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/) from the Firefox AMO.
+			![Add To Firefox](./installation/manager/firefox/webstore.png)
+			2. Continue on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+	<TabItem label="Brave" icon="brave">
+		<Aside type="caution">
+			Most Chromium browsers (with some exceptions) have dropped support for Manifest v2
+			extensions due to Google being a little bitch that wants to stop people from blocking ads.
+
+			Brave is one of these exceptions, as they [have force-enabled Manifest v2 support](https://brave.com/blog/brave-shields-manifest-v3/),
+			and therefore we recommend installing [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag/).
+		</Aside>
+		
+		<Steps>
+			1. Install [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag/) from the Chrome Web Store.
+			![Add To Brave](./installation/manager/brave/webstore.png)
+			2. Continue on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+	<TabItem label="Edge" icon="edge">
+		<Aside type="caution">
+			Most Chromium browsers (with some exceptions) have dropped support for Manifest v2
+			extensions due to Google being a little bitch that wants to stop people from blocking ads.
+
+			For now, Microsoft Edge is still allowing the installation and use of Manifest v2 extensions, and therefore
+			we recommend installing [Violentmonkey](https://microsoftedge.microsoft.com/addons/detail/eeagobfjdenkkddmbclomhiblgggliao/).
+			However, this may not be the case forever, as Microsoft says that [dropping support for Manifest v2 is TBD](https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/manifest-v3/).
+
+			Alternatively, you can switch to a [Firefox](https://www.firefox.com/) based browser, which we recommend doing anyways.
+		</Aside>
+
+		<Steps>
+			1. Install [Violentmonkey](https://microsoftedge.microsoft.com/addons/detail/eeagobfjdenkkddmbclomhiblgggliao/) from Microsoft Edge Addons.
+			![Add To Microsoft Edge](./installation/manager/edge/webstore.png)
+			2. Continue on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+	<TabItem label="Opera" icon="opera">
+		<Aside type="caution">
+			Most Chromium browsers (with some exceptions) have dropped support for Manifest v2
+			extensions due to Google being a little bitch that wants to stop people from blocking ads.
+
+			Opera is one of these exceptions, as they [plan to continue supporting Manifest V2 extensions independently
+			of what will happen to other browsers](https://blogs.opera.com/news/2024/10/opera-support-manifest-v2-ad-blocking/),
+			and therefore we recommend installing [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag/).
+		</Aside>
+		
+		<Steps>
+			1. Install [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag/) from the Chrome Web Store.
+			![Add To Opera](./installation/manager/opera/webstore.png)
+			2. Continue on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+	<TabItem label="Orion" icon="orion">
+		<Steps>
+			1. Click on the `Orion` menu and choose `Popular Extensions...`.
+			![Popular Extensions](./installation/manager/orion/popularextensions.png)
+			2. Scroll down to `Browse Better` and click `Get` to install Violentmonkey.
+			![Add to Orion](./installation/manager/orion/webstore.png)
+			3. Continue on to [Install Charity Framework](#install-charity-framework).
+		</Steps>
+	</TabItem>
+</Tabs>
+
+### Install Charity Framework
+
+Assuming you've correctly installed a userscript manager of your choice, you can now install Charity Framework.
+
+<Tabs syncKey="userscriptManager">
+	<TabItem label="Violentmonkey">
+		<Steps>
+			1. Click on the install button below to install Charity Framework.  
+			<LinkButton href="https://dist.place.charity/framework/CharityFramework.user.js" icon="external" iconPlacement="start">Install Charity Framework</LinkButton>
+			2. Click the `Install` button in the Violentmonkey window.
+			![Violentmonkey Install Button](./installation/framework/violentmonkey/install.png)
+			3. Continue on to [Install Plugins](#install-plugins).
+		</Steps>
+	</TabItem>
+	<TabItem label="ScriptCat">
+		<Steps>
+			1. Click on the install button below to install Charity Framework.  
+			<LinkButton href="https://dist.place.charity/framework/CharityFramework.user.js" icon="external" iconPlacement="start">Install Charity Framework</LinkButton>
+			2. Click the `Install` button in the ScriptCat window.
+			![ScriptCat Install Button](./installation/framework/scriptcat/install.png)
+			3. Continue on to [Install Plugins](#install-plugins).
+		</Steps>
+	</TabItem>
+	<TabItem label="FireMonkey">
+		<Steps>
+			1. Click on the install button below to install Charity Framework.  
+			<LinkButton href="https://dist.place.charity/framework/CharityFramework.user.js" icon="external" iconPlacement="start">Install Charity Framework</LinkButton>
+			2. Click the `Install` button in the FireMonkey window.
+			![FireMonkey Install Button](./installation/framework/firemonkey/install.png)
+			3. Continue on to [Install Plugins](#install-plugins).
+		</Steps>
+	</TabItem>
+	<TabItem label="Greasemonkey">
+		<Steps>
+			1. Click on the install button below to install Charity Framework.  
+			<LinkButton href="https://dist.place.charity/framework/CharityFramework.user.js" icon="external" iconPlacement="start">Install Charity Framework</LinkButton>
+			2. Click the `Install` button in the Greasemonkey window.
+			![Greasemonkey Install Button](./installation/framework/greasemonkey/install.png)
+			3. Continue on to [Install Plugins](#install-plugins).
+		</Steps>
+	</TabItem>
+	<TabItem label="Tampermonkey">
+		<Steps>
+			1. Click on the install button below to install Charity Framework.  
+			<LinkButton href="https://dist.place.charity/framework/CharityFramework.user.js" icon="external" iconPlacement="start">Install Charity Framework</LinkButton>
+			2. Click the `Install` button in the Tampermonkey window.
+			![Tampermonkey Install Button](./installation/framework/tampermonkey/install.png)
+			3. Continue on to [Install Plugins](#install-plugins).
+		</Steps>
+	</TabItem>
+</Tabs>
+
+### Install Plugins
+
+Now that you've installed Charity Framework you can install the plugins of your choice!
+
+<Aside type="danger">
+	There's currently no plugins for Charity Framework, so these instructions are not written yet!
+</Aside>

@@ -1,5 +1,26 @@
-@import "tailwindcss";
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 @theme {
-  --color-background: #242933;
+  --font-sans: "Atkinson Hyperlegible";
+  --font-mono: "Fira Code";
+  --color-accent-200: #e9bcba;
+  --color-accent-600: #b43b41;
+  --color-accent-900: #531f20;
+  --color-accent-950: #391918;
+  --color-gray-100: #f9f5f5;
+  --color-gray-200: #f3ecea;
+  --color-gray-300: #c8c0be;
+  --color-gray-400: #978784;
+  --color-gray-500: #635451;
+  --color-gray-700: #423432;
+  --color-gray-800: #302321;
+  --color-gray-900: #1d1715;
+}
+
+img[alt="Charity Logo"] {
+  image-rendering: pixelated;
 }
